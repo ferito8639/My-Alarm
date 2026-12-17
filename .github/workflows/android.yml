@@ -14,10 +14,10 @@ jobs:
 
       - name: Unzip My Clock source
         run: |
-          if [ -f "my-clock-arm64-v1.0.7.zip" ]; then
-            unzip -o my-clock-arm64-v1.0.7.zip -d .
+          if [ -f "my-clock-arm64-v1.0.9.zip" ]; then
+            unzip -o my-clock-arm64-v1.0.9.zip -d .
           else
-            echo "ERROR: my-clock-arm64-v1.0.7.zip not found!"
+            echo "ERROR: my-clock-arm64-v1.0.9.zip not found!"
             exit 1
           fi
 
@@ -32,14 +32,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Generate Gradle Wrapper & Build Debug APK
+      - name: Generate Gradle Wrapper & Build Release APK (R8)
         run: |
           gradle wrapper --gradle-version 8.9
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: my-clock-arm64-v1.0.7-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: my-clock-arm64-v1.0.9-release
+          path: app/build/outputs/apk/release/app-release.apk
